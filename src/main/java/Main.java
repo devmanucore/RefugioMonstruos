@@ -1,10 +1,15 @@
+import com.google.gson.Gson;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
     public static void decoracion() {
         System.out.println("==============================");
     }
-    public static void menu(Scanner sc) {
+    public static void menu(Scanner sc, ArrayList<Monstruo> monstruos) {
 
         String eleccion;
         int opcion;
@@ -58,12 +63,24 @@ public class Main {
         }while(opcion != 0);
 
 
-
-
     }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        menu(sc);
+        ArrayList<Monstruo> monstruos = new ArrayList<>();
+        Gson gson = new Gson();
+        try(BufferedReader br = new BufferedReader(new FileReader("monstruos.json"))){
+            Monstruo [] datos = gson.fromJson(br, Monstruo[].class);
+            for (Monstruo m: datos){
+                monstruos.add(m);
+//          Prueba para ver como sale por pantalla después mejoro
+//          la salida en la clase Mostruo y lo coloco en el menu no aquí.
+                m.imprimir();
+            }
+        }catch(IOException e){
+            System.out.println("Error de lectura");
+            return;
+        }
+        menu(sc,monstruos);
 
 
     }

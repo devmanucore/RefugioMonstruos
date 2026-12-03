@@ -28,4 +28,8 @@ public class Monstruo {
     public String getMotivoRechazo() {
         return motivoRechazo;
     }
+
+    public void imprimir(){
+        System.out.println("ID: " + id + " Nombre: " + nombre + " Especie: " +  especie + " Edad: " + edad + " MotivoRechazo: " + motivoRechazo);
+    }
 }

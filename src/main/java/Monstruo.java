@@ -1,4 +1,31 @@
-package PACKAGE_NAME;
-
 public class Monstruo {
+    private int id;
+    private String nombre;
+    private String especie;
+    private int edad;
+    private String motivoRechazo;
+
+    public Monstruo(int id, String nombre, String especie, int edad, String motivoRechazo) {
+        this.id = id;
+        this.nombre = nombre;
+        this.especie = especie;
+        this.edad = edad;
+        this.motivoRechazo = motivoRechazo;
+    }
+
+    public int getId() {
+        return id;
+    }
+    public String getNombre() {
+        return nombre;
+    }
+    public String getEspecie() {
+        return especie;
+    }
+    public int getEdad() {
+        return edad;
+    }
+    public String getMotivoRechazo() {
+        return motivoRechazo;
+    }
 }

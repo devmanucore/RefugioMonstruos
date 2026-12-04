@@ -7,7 +7,16 @@ import java.util.Scanner;
 
 public class Main {
     public static void decoracion() {
-        System.out.println("==============================");
+        System.out.println("======================================");
+    }
+    public static void mostrarMonstruos(ArrayList<Monstruo> monstruos) {
+        if (monstruos.isEmpty()) {
+            System.out.println("La lista de Monstruos se encuentra vacía");
+            return;
+        }
+        for (Monstruo m : monstruos) {
+            m.imprimir();
+        }
     }
     public static void menu(Scanner sc, ArrayList<Monstruo> monstruos) {
 
@@ -42,7 +51,10 @@ public class Main {
                     System.out.println("llamare a Registrar monstruo");
                     break;
                 case 2:
-                    System.out.println("llamare a Mostrar monstruo");
+                    decoracion();
+                    System.out.println(" MOSTRANDO TODOS LOS MONSTRUOS ");
+                    decoracion();
+                    mostrarMonstruos(monstruos);
                     break;
                 case 3:
                     System.out.println("llamare a Buscar monstruo");
@@ -74,7 +86,7 @@ public class Main {
                 monstruos.add(m);
 //          Prueba para ver como sale por pantalla después mejoro
 //          la salida en la clase Mostruo y lo coloco en el menu no aquí.
-                m.imprimir();
+//                m.imprimir();
             }
         }catch(IOException e){
             System.out.println("Error de lectura");

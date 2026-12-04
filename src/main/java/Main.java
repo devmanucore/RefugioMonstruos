@@ -18,6 +18,15 @@ public class Main {
             m.imprimir();
         }
     }
+    public static Monstruo buscarMonstruo (ArrayList<Monstruo> monstruos,int id) {
+//        Recorro la lista y uso el getter Id para compararlo con el ID que estoy buscando.
+        for(int i = 0 ; i  < monstruos.size(); i++){
+            if(monstruos.get(i).getId() == id){
+                return monstruos.get(i);
+            }
+        }
+        return null;
+    }
     public static void menu(Scanner sc, ArrayList<Monstruo> monstruos) {
 
         String eleccion;
@@ -57,7 +66,24 @@ public class Main {
                     mostrarMonstruos(monstruos);
                     break;
                 case 3:
-                    System.out.println("llamare a Buscar monstruo");
+                    boolean entradaCorrecta = false;
+                    do{
+                        System.out.println("Escribe el ID del monstruo: ");
+                        String identificador = sc.nextLine();
+                        try{
+                            int id = Integer.parseInt(identificador);
+                            entradaCorrecta = true;
+                            Monstruo  resultado = buscarMonstruo(monstruos, id);
+                            if(resultado != null){
+                                System.out.println("Monstruo encontrado");
+                                resultado.imprimir();
+                            }else{
+                                System.out.println("Monstruo no encontrado");
+                            }
+                        }catch(NumberFormatException e){
+                            System.out.println("Error: El Id Debe ser numérico");
+                        }
+                    }while(!entradaCorrecta);
                     break;
                 case 4:
                     System.out.println("llamare a Modificar monstruo");

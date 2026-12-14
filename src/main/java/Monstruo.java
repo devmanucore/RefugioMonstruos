@@ -1,16 +1,18 @@
 public class Monstruo {
+    private static int contador = 115;
     private int id;
     private String nombre;
     private String especie;
     private int edad;
     private String motivoRechazo;
 
-    public Monstruo(int id, String nombre, String especie, int edad, String motivoRechazo) {
-        this.id = id;
+    public Monstruo(String nombre, String especie, int edad, String motivoRechazo) {
         this.nombre = nombre;
         this.especie = especie;
         this.edad = edad;
         this.motivoRechazo = motivoRechazo;
+        contador++;
+        this.id = contador;
     }
 
     public int getId() {
@@ -28,6 +30,7 @@ public class Monstruo {
     public String getMotivoRechazo() {
         return motivoRechazo;
     }
+
 
     public void imprimir(){
         System.out.println("ID: " + id + " Nombre: " + nombre + " Especie: " +  especie + " Edad: " + edad + " MotivoRechazo: " + motivoRechazo);

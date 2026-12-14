@@ -27,6 +27,32 @@ public class Main {
         }
         return null;
     }
+    public static boolean registrarMonstruo(ArrayList<Monstruo> monstruos, Scanner sc) {
+        int edad = -1;
+        System.out.println("Ingresa el nombre del monstruo: ");
+        String nombre = sc.nextLine();
+        System.out.println("Ingresa la especie del monstruo: ");
+        String especie = sc.nextLine();
+        try {
+            do{
+                System.out.println("Ingresa la edad del monstruo: ");
+                edad = Integer.parseInt(sc.nextLine());
+                if(edad < 0){
+                    System.out.println("La edad no puede ser negativa");
+                    edad = -1;
+                }
+            }while(edad < 0);
+        }catch(NumberFormatException e){
+            System.out.println("Error: La edad debe ser numerica");
+        }
+        System.out.println("Ingresa el motivo del rechazo: ");
+        String motivoRechazo = sc.nextLine();
+
+            Monstruo nuevoMonstruo = new Monstruo(nombre,especie,edad,motivoRechazo);
+            monstruos.add(nuevoMonstruo);
+
+        return true;
+    }
     public static void menu(Scanner sc, ArrayList<Monstruo> monstruos) {
 
         String eleccion;
@@ -57,7 +83,12 @@ public class Main {
 
             switch (opcion) {
                 case 1:
-                    System.out.println("llamare a Registrar monstruo");
+
+                    if(registrarMonstruo(monstruos, sc)){
+                        System.out.println("Monstruo registrado exitosamente");
+                    }else{
+                        System.out.println("Error: Monstruo no registrado");
+                    }
                     break;
                 case 2:
                     decoracion();

@@ -5,7 +5,7 @@ public class Monstruo {
     private int edad;
     private String motivoRechazo;
 
-    public Monstruo(int id, String nombre, String especie, int edad, String motivoRechazo) {
+    public Monstruo(int id , String nombre, String especie, int edad, String motivoRechazo) {
         this.id = id;
         this.nombre = nombre;
         this.especie = especie;
@@ -29,7 +29,13 @@ public class Monstruo {
         return motivoRechazo;
     }
 
+
     public void imprimir(){
-        System.out.println("ID: " + id + " Nombre: " + nombre + " Especie: " +  especie + " Edad: " + edad + " MotivoRechazo: " + motivoRechazo);
+        System.out.println("| " + "ID: "  + id + " |"+ " Nombre: " + nombre + " |" + " Especie: "
+                          +  especie + " |" + " Edad: "  + edad + " |" + " MotivoRechazo: "
+                          + motivoRechazo + " |");
+        System.out.println();
+
+
     }
 }

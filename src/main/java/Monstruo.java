@@ -29,6 +29,19 @@ public class Monstruo {
         return motivoRechazo;
     }
 
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+    public void setEspecie(String especie) {
+        this.especie = especie;
+    }
+    public void setEdad(int edad) {
+        this.edad = edad;
+    }
+    public void setMotivoRechazo(String motivoRechazo) {
+        this.motivoRechazo = motivoRechazo;
+    }
+
 
     public void imprimir(){
         System.out.println("| " + "ID: "  + id + " |"+ " Nombre: " + nombre + " |" + " Especie: "

@@ -115,12 +115,19 @@ public class Main {
                     }while(!entradaCorrecta);
                     break;
                 case 4:
-                    System.out.println("llamare a Modificar monstruo");
+                    if(modificarMonstruos(sc,monstruos)){
+                        System.out.println("Monstruo Modificado exitosamente");
+                    }
                     break;
                 case 5:
                     adoptarMonstruo(monstruos, sc);
                     break;
                 case 0:
+                    if(guardar(monstruos)){
+                        System.out.println("Guardado exitosamente");
+                    }else{
+                        System.out.println("Error: Fichero no guardado");
+                    }
                     System.out.println("Saliendo del sistema");
                     break;
                 default:
@@ -153,7 +160,7 @@ public class Main {
                 System.out.println("Error: El ID debe ser numerica");
                 idMonstruo = -1;
             }
-        }while(idMonstruo == -1);
+        }while(idMonstruo <= 0);
 
         Monstruo resultadoActual = buscarMonstruo(monstruos, idMonstruo);
         if(resultadoActual != null){
@@ -163,7 +170,86 @@ public class Main {
             System.out.println("El monstruo no se encuentra registrado en el refugio");
         }
     }
+    public static boolean modificarMonstruos(Scanner sc, ArrayList<Monstruo> monstruos) {
+        String idMonstruo = "";
+        int id = -1;
+        do {
+            try {
+                System.out.println("Ingresa el ID del monstruo: ");
+                idMonstruo = sc.nextLine();
+                id = Integer.parseInt(idMonstruo);
+            }catch(NumberFormatException e){
+                System.out.println("Error: El ID debe ser numérico");
+            }
+        }while(id <= 0);
 
+//      Guardo la referencia al monstruo encontrado o null si no existe.
+        Monstruo resultadoMonstruo = buscarMonstruo(monstruos,id);
+//      Si no encuentro al monstruo, devuelvo false y termino el método.
+        if(resultadoMonstruo == null){
+            System.out.println("Monstruo no encontrado");
+            return false;
+        }
+
+        menuModificarMonstruos();
+
+
+        String opcion = "";
+        int eleccion = -1;
+
+        do {
+            try {
+                System.out.print("Elige una opción:");
+                opcion = sc.nextLine();
+                eleccion = Integer.parseInt(opcion);
+            }catch(NumberFormatException e){
+                System.out.println("Error: debes escribir un número entre 1 y 5");
+            }
+        }while(eleccion <= 0 || eleccion > 5);
+
+        switch (eleccion) {
+            case 1:
+                System.out.println("Escribe el nombre del monstruo: ");
+                String nuevoNombre = sc.nextLine();
+                resultadoMonstruo.setNombre(nuevoNombre);
+                break;
+            case 2:
+                String resultadoEdad = "";
+                int nuevaEdad = -1;
+                do {
+                    try {
+                        System.out.println("Escribe la edad del monstruo: ");
+                        resultadoEdad = sc.nextLine();
+                        nuevaEdad = Integer.parseInt(resultadoEdad);
+                        if (nuevaEdad < 0) {
+                            System.out.println("Error: La edad debe ser positiva");
+                        }
+                    }catch(NumberFormatException e){
+                        System.out.println("Error: La edad debe ser numerica");
+                    }
+                }while(nuevaEdad < 0);
+                resultadoMonstruo.setEdad(nuevaEdad);
+                break;
+            case 3:
+                System.out.println("Escribe la especie del monstruo: ");
+                String nuevaEspecie = sc.nextLine();
+                resultadoMonstruo.setEspecie(nuevaEspecie);
+                break;
+            case 4:
+                System.out.println("Escribe el motivo de rechazo: ");
+                String rechazo = sc.nextLine();
+                resultadoMonstruo.setMotivoRechazo(rechazo);
+                break;
+            case 5:
+                System.out.println("Volviendo al menu principal");
+                return false;
+            default:
+                System.out.println("Opción no valida");
+
+        }
+
+        return true;
+    }
     public static boolean guardar(ArrayList<Monstruo> monstruos) {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
         try(BufferedWriter escritor = new BufferedWriter(new FileWriter("monstruos.json"))){
@@ -174,6 +260,15 @@ public class Main {
         }
         return true;
     }
+    public static void menuModificarMonstruos() {
+        decoracion();
+        System.out.println("1- Cambiar nombre del monstruo");
+        System.out.println("2- Cambiar edad del monstruo");
+        System.out.println("3- Cambiar especie del monstruo");
+        System.out.println("4- Cambiar motivo de rechazo del monstruo");
+        System.out.println("5- Salir");
+        decoracion();
+    }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         ArrayList<Monstruo> monstruos = new ArrayList<>();
@@ -182,15 +277,14 @@ public class Main {
             Monstruo [] datos = gson.fromJson(br, Monstruo[].class);
             for (Monstruo m: datos){
                 monstruos.add(m);
-//          Prueba para ver como sale por pantalla después mejoro
-//          la salida en la clase Mostruo y lo coloco en el menu no aquí.
-//                m.imprimir();
             }
         }catch(IOException e){
-            System.out.println("Error de lectura");
+            System.out.println("Error: Al leer el fichero");
+            sc.close();
             return;
         }
         menu(sc,monstruos);
+        sc.close();
 
 
     }

@@ -1,7 +1,7 @@
 import com.google.gson.Gson;
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
+import com.google.gson.GsonBuilder;
+
+import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -162,6 +162,17 @@ public class Main {
         }else{
             System.out.println("El monstruo no se encuentra registrado en el refugio");
         }
+    }
+
+    public static boolean guardar(ArrayList<Monstruo> monstruos) {
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        try(BufferedWriter escritor = new BufferedWriter(new FileWriter("monstruos.json"))){
+            gson.toJson(monstruos, escritor);
+        }catch(IOException e){
+            System.out.println("Error: Al escribir en el fichero");
+            return false;
+        }
+        return true;
     }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);

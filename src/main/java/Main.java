@@ -8,6 +8,10 @@ import java.util.Scanner;
 public class Main {
     public static void decoracion() {
         System.out.println("=====================================");
+    }public static boolean validarEntrada (String nombre) {
+//        Valido que la entrada del usuario sea la correcta.
+        return nombre != null && nombre.matches("[A-Za-záéíóúÁÉÍÓÚñÑüÜ]+( [A-Za-záéíóúÁÉÍÓÚñÑüÜ]+)*");
+
     }
     public static void mostrarMonstruos(ArrayList<Monstruo> monstruos) {
         if (monstruos.isEmpty()) {
@@ -29,26 +33,46 @@ public class Main {
     }
     public static boolean registrarMonstruo(ArrayList<Monstruo> monstruos, Scanner sc) {
         int edad = -1;
-        System.out.println("Ingresa el nombre del monstruo: ");
-        String nombre = sc.nextLine();
-        System.out.println("Ingresa la especie del monstruo: ");
-        String especie = sc.nextLine();
-            do{
-                try {
-                    System.out.println("Ingresa la edad del monstruo: ");
-                    edad = Integer.parseInt(sc.nextLine());
-                    if(edad < 0){
-                        System.out.println("La edad no puede ser negativa");
-                     }
-                }catch(NumberFormatException e){
-                    System.out.println("Error: La edad debe ser numerica");
+        String nombre;
+        do{
+            System.out.println("Ingresa el nombre del monstruo: ");
+            nombre = sc.nextLine().strip();
+            if(!validarEntrada(nombre)){
+                System.out.println("Error: Nombre invalido");
+            }
+        }while(!validarEntrada(nombre));
+        String especie;
+        do {
+            System.out.println("Ingresa la especie del monstruo: ");
+            especie = sc.nextLine().strip();
+            if(!validarEntrada(especie)){
+                System.out.println("Error: especie invalida");
+            }
+        }while(!validarEntrada(especie));
+        do {
+            try {
+                System.out.println("Ingresa la edad del monstruo: ");
+                edad = Integer.parseInt(sc.nextLine());
+                if (edad < 0) {
+                    System.out.println("La edad no puede ser negativa");
                 }
-            }while(edad < 0);
-        System.out.println("Ingresa el motivo del rechazo: ");
-        String motivoRechazo = sc.nextLine();
+            } catch (NumberFormatException e) {
+                System.out.println("Error: La edad debe ser numerica");
+            }
+        } while (edad < 0);
+        String motivoRechazo;
+        do {
+            System.out.println("Ingresa el motivo del rechazo: ");
+            motivoRechazo = sc.nextLine().strip();
+            if (motivoRechazo.isBlank()) {
+                System.out.println("Error: Motivo de Rechazo invalido");
+            }
 
-            Monstruo nuevoMonstruo = new Monstruo(generarID(monstruos),nombre,especie,edad,motivoRechazo);
-            monstruos.add(nuevoMonstruo);
+        }while (motivoRechazo.isBlank());
+
+        Monstruo nuevoMonstruo = new Monstruo(generarID(monstruos), nombre, especie, edad, motivoRechazo);
+        monstruos.add(nuevoMonstruo);
+        guardar(monstruos);
 
         return true;
     }
@@ -165,6 +189,7 @@ public class Main {
         Monstruo resultadoActual = buscarMonstruo(monstruos, idMonstruo);
         if(resultadoActual != null){
             monstruos.remove(resultadoActual);
+            guardar(monstruos);
             System.out.println("Monstruo adoptado exitosamente");
         }else{
             System.out.println("El monstruo no se encuentra registrado en el refugio");
@@ -178,6 +203,9 @@ public class Main {
                 System.out.println("Ingresa el ID del monstruo: ");
                 idMonstruo = sc.nextLine();
                 id = Integer.parseInt(idMonstruo);
+                if(id <= 0){
+                    System.out.println("Error: El ID debe ser mayor que cero");
+                }
             }catch(NumberFormatException e){
                 System.out.println("Error: El ID debe ser numérico");
             }
@@ -209,9 +237,18 @@ public class Main {
 
         switch (eleccion) {
             case 1:
-                System.out.println("Escribe el nombre del monstruo: ");
-                String nuevoNombre = sc.nextLine();
-                resultadoMonstruo.setNombre(nuevoNombre);
+                String nuevoNombre;
+//              Reutilizo el método validarEntrada para asegurarme que el nombre nuevo sea válido.
+                do {
+                    System.out.println("Escribe el nombre del monstruo: ");
+                    nuevoNombre = sc.nextLine().strip();
+                    if(validarEntrada(nuevoNombre)){
+                        resultadoMonstruo.setNombre(nuevoNombre);
+                        guardar(monstruos);
+                    }else{
+                        System.out.println("Error: El nombre del monstruo no es valido");
+                    }
+                }while(!validarEntrada(nuevoNombre));
                 break;
             case 2:
                 String resultadoEdad = "";
@@ -229,16 +266,33 @@ public class Main {
                     }
                 }while(nuevaEdad < 0);
                 resultadoMonstruo.setEdad(nuevaEdad);
+                guardar(monstruos);
                 break;
             case 3:
-                System.out.println("Escribe la especie del monstruo: ");
-                String nuevaEspecie = sc.nextLine();
-                resultadoMonstruo.setEspecie(nuevaEspecie);
+                String nuevaEspecie;
+                do {
+                    System.out.println("Escribe la especie del monstruo: ");
+                    nuevaEspecie = sc.nextLine().strip();
+                    if(validarEntrada(nuevaEspecie)){
+                        resultadoMonstruo.setEspecie(nuevaEspecie);
+                        guardar(monstruos);
+                    }else{
+                        System.out.println("Error: La especie no es valida");
+                    }
+                }while(!validarEntrada(nuevaEspecie));
                 break;
             case 4:
-                System.out.println("Escribe el motivo de rechazo: ");
-                String rechazo = sc.nextLine();
-                resultadoMonstruo.setMotivoRechazo(rechazo);
+                String rechazo;
+                do {
+                    System.out.println("Escribe el motivo de rechazo: ");
+                    rechazo = sc.nextLine().strip();
+                    if(!rechazo.isBlank()){
+                        resultadoMonstruo.setMotivoRechazo(rechazo);
+                        guardar(monstruos);
+                    }else{
+                        System.out.println("Error: El motivo de rechazo no es valido");
+                    }
+                }while(rechazo.isBlank());
                 break;
             case 5:
                 System.out.println("Volviendo al menu principal");
